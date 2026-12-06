@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TFT Stats</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .6rem; border-bottom: 1px solid #ccc; text-align: left; }
+    small { color: #777; }
+  </style>
+</head>
+<body>
+  <h1>TFT Ranked Stats</h1>
+  <table>
+    <thead>
+      <tr><th>Player</th><th>Rank</th><th>Games</th><th>Avg Placement</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p><small id="updated"></small></p>
+
+  <script>
+    fetch("stats.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        const rows = document.getElementById("rows");
+        for (const p of data.players) {
+          const tr = document.createElement("tr");
+          const cells = [
+            p.name,
+            p.rank ? `${p.rank} (${p.lp} LP)` : "Unranked",
+            p.games_played,
+            p.avg_placement ?? "–",
+          ];
+          for (const text of cells) {
+            const td = document.createElement("td");
+            td.textContent = text;
+            tr.appendChild(td);
+          }
+          rows.appendChild(tr);
+        }
+        document.getElementById("updated").textContent =
+          "Last updated: " + new Date(data.updated * 1000).toLocaleString();
+      })
+      .catch(() => {
+        document.getElementById("updated").textContent = "Couldn't load stats.";
+      });
+  </script>
+</body>
+</html>
