@@ -2,6 +2,8 @@ import json
 import time
 import tft
 import os
+os.makedirs("docs", exist_ok=True)
+
 puuids = tft.update(tft.PLAYERS)
 
 out = {"updated": int(time.time()), "players": []}
