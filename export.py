@@ -21,7 +21,6 @@ for (name, tag), puuid in puuids.items():
         "avg_placement": round(avg, 2) if avg else None,
         "games_sampled": n,
     })
-os.makedirs("docs", exist_ok=True)
 
 with open("docs/stats.json", "w") as f:
     json.dump(out, f, indent=2)
