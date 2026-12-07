@@ -12,6 +12,9 @@ API_KEY = os.environ["RIOT_API_KEY"]
 PLAYERS = [               # (GameName, TagLine)
     ("joe", "ngn"),
     ("blor", "beast"),
+    ("L3nny", "NA1"),
+    ("zin","sad18"),
+    ("sga","num2")
 ]
 
 PLATFORM = "na1"
