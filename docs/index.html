@@ -4,24 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TFT Stats</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: .6rem; border-bottom: 1px solid #ccc; text-align: left; }
-    small { color: #777; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>TrackTFT Ranked Standings</h1>
-  <table>
-    <thead>
-      <tr><th>Player</th><th>Rank</th><th>Games</th><th>Avg Placement</th></tr>
-    </thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <p><small id="updated"></small></p>
+  <header>
+    <h1>TFT Ranked Stats</h1>
+  </header>
+
+  <main>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr><th>Player</th><th>Rank</th><th>Games</th><th>Avg placement</th><th>Link</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="updated"></p>
+  </main>
 
   <script>
+    const LOLCHESS_REGION = "na";
+
     fetch("stats.json?t=" + Date.now())
       .then(r => r.json())
       .then(data => {
@@ -39,13 +43,23 @@
             td.textContent = text;
             tr.appendChild(td);
           }
+          const slug = encodeURIComponent(p.name.replace("#", "-"));
+          const a = document.createElement("a");
+          a.href = `https://lolchess.gg/profile/${LOLCHESS_REGION}/${slug}`;
+          a.textContent = "View Profile";
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          const linkCell = document.createElement("td");
+          linkCell.appendChild(a);
+          tr.appendChild(linkCell);
           rows.appendChild(tr);
         }
         document.getElementById("updated").textContent =
           "Last updated: " + new Date(data.updated * 1000).toLocaleString();
       })
       .catch(() => {
-        document.getElementById("updated").textContent = "Couldn't load stats.";
+        document.getElementById("updated").textContent =
+          "Couldn’t load stats. Check that stats.json is in the same folder.";
       });
   </script>
 </body>
