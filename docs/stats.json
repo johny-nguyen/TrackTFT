@@ -1,5 +1,5 @@
 {
-  "updated": 1796582876,
+  "updated": 1796604589,
   "players": [
     {
       "name": "joe#ngn",
@@ -11,11 +11,11 @@
     },
     {
       "name": "blor#beast",
-      "rank": "Emerald IV",
-      "lp": 37,
-      "games_played": 36,
-      "avg_placement": 3.47,
-      "games_sampled": 36
+      "rank": "Emerald III",
+      "lp": 42,
+      "games_played": 38,
+      "avg_placement": 3.37,
+      "games_sampled": 38
     }
   ]
 }
