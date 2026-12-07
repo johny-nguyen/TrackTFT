@@ -1,21 +1,45 @@
 {
-  "updated": 1796604589,
+  "updated": 1796633511,
   "players": [
     {
       "name": "joe#ngn",
-      "rank": "Platinum III",
-      "lp": 74,
-      "games_played": 30,
-      "avg_placement": 3.97,
-      "games_sampled": 30
+      "rank": "Platinum I",
+      "lp": 16,
+      "games_played": 34,
+      "avg_placement": 3.91,
+      "games_sampled": 34
     },
     {
       "name": "blor#beast",
       "rank": "Emerald III",
-      "lp": 42,
-      "games_played": 38,
-      "avg_placement": 3.37,
-      "games_sampled": 38
+      "lp": 0,
+      "games_played": 46,
+      "avg_placement": 3.65,
+      "games_sampled": 46
+    },
+    {
+      "name": "L3nny#NA1",
+      "rank": "Platinum IV",
+      "lp": 27,
+      "games_played": 33,
+      "avg_placement": 4.12,
+      "games_sampled": 33
+    },
+    {
+      "name": "zin#sad18",
+      "rank": "Platinum IV",
+      "lp": 45,
+      "games_played": 40,
+      "avg_placement": 4.4,
+      "games_sampled": 40
+    },
+    {
+      "name": "sga#num2",
+      "rank": "Platinum IV",
+      "lp": 0,
+      "games_played": 33,
+      "avg_placement": 4.52,
+      "games_sampled": 33
     }
   ]
 }
