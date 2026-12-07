@@ -1,21 +1,21 @@
 {
-  "updated": 1796553510,
+  "updated": 1796604589,
   "players": [
     {
       "name": "joe#ngn",
       "rank": "Platinum III",
-      "lp": 84,
-      "games_played": 29,
-      "avg_placement": 3.93,
-      "games_sampled": 29
+      "lp": 74,
+      "games_played": 30,
+      "avg_placement": 3.97,
+      "games_sampled": 30
     },
     {
       "name": "blor#beast",
-      "rank": "Emerald IV",
-      "lp": 18,
-      "games_played": 35,
-      "avg_placement": 3.5,
-      "games_sampled": 34
+      "rank": "Emerald III",
+      "lp": 42,
+      "games_played": 38,
+      "avg_placement": 3.37,
+      "games_sampled": 38
     }
   ]
 }
